@@ -11,21 +11,21 @@
             method="PUT"
             enctype="multipart/form-data"
         >
-            <x-ui.form.header
+            <x-ui.surface.header
                 title="Editar usuário"
                 description="Atualize as informações e o acesso do usuário ao sistema."
             />
 
-            <x-ui.form.body>
+            <x-ui.surface.body>
 
                 {{-- Foto --}}
-                <x-ui.form.section title="Foto de perfil">
+                <x-ui.surface.section title="Foto de perfil">
                     <x-ui.image-upload name="foto_perfil" shape="circle" :src="$user->foto_url" />
-                </x-ui.form.section>
+                </x-ui.surface.section>
 
 
                 {{-- Informações pessoais --}}
-                <x-ui.form.section title="Informações pessoais">
+                <x-ui.surface.section title="Informações pessoais">
 
                     <x-ui.field
                         name="nome"
@@ -97,11 +97,11 @@
                         />
                     </x-ui.field>
 
-                </x-ui.form.section>
+                </x-ui.surface.section>
 
 
                 {{-- Acesso --}}
-                <x-ui.form.section title="Acesso ao sistema">
+                <x-ui.surface.section title="Acesso ao sistema">
 
                     <x-ui.field
                         name="status"
@@ -122,11 +122,11 @@
                         </x-ui.select>
                     </x-ui.field>
 
-                </x-ui.form.section>
+                </x-ui.surface.section>
 
 
                 {{-- Segurança --}}
-                <x-ui.form.section title="Segurança">
+                <x-ui.surface.section title="Segurança">
 
                     <div
                         class="
@@ -169,7 +169,7 @@
                         />
                     </x-ui.field>
 
-                </x-ui.form.section>
+                </x-ui.surface.section>
 
 
                 {{-- Ações --}}
@@ -223,7 +223,7 @@
                     </button>
                 </div>
 
-            </x-ui.form.body>
+            </x-ui.surface.body>
 
         </x-ui.form>
 

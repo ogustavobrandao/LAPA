@@ -4,17 +4,17 @@
 @section('content')
     <x-ui.section>
         <x-ui.form id="register" :action="route('register')" method="POST" enctype="multipart/form-data">
-            <x-ui.form.header title="Cadastro"
+            <x-ui.surface.header title="Cadastro"
                 description="Por favor, preencha o formulário para solicitar acesso ao sistema." />
 
-            <x-ui.form.body>
+            <x-ui.surface.body>
 
-                <x-ui.form.section title="Foto de perfil">
+                <x-ui.surface.section title="Foto de perfil">
                     <x-ui.image-upload name="foto_perfil" shape="circle" />
-                </x-ui.form.section>
+                </x-ui.surface.section>
 
 
-                <x-ui.form.section title="Informações pessoais">
+                <x-ui.surface.section title="Informações pessoais">
                     <x-ui.field name="nome" label="Nome" required>
                         <x-ui.input name="nome" required="true"/>
                     </x-ui.field>
@@ -37,10 +37,10 @@
                         <x-ui.input name="link_lattes"
                             autocomplete="link_lattes" type="text" placeholder="https://lattes.cnpq.br/..." />
                     </x-ui.field>
-                </x-ui.form.section>
+                </x-ui.surface.section>
                 @php($user = auth()->user())
 
-                <x-ui.form.section title="Segurança">
+                <x-ui.surface.section title="Segurança">
                     <x-ui.field name="password" label="Senha" required>
                         <x-ui.input name="password" required="true"
                             type="password" />
@@ -50,7 +50,7 @@
                         <x-ui.input name="password_confirmation" required="true"
                             type="password" />
                     </x-ui.field>
-                </x-ui.form.section>
+                </x-ui.surface.section>
 
 
                 {{-- Termos + ações --}}
@@ -79,7 +79,7 @@
                     </div>
                 </div>
 
-            </x-ui.form.body>
+            </x-ui.surface.body>
 
         </x-ui.form>
     </x-ui.section>

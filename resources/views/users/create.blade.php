@@ -11,21 +11,21 @@
             enctype="multipart/form-data"
         >
 
-            <x-ui.form.header
+            <x-ui.surface.header
                 title="Cadastrar usuário"
                 description="Cadastre um novo usuário e defina o acesso ao sistema."
             />
 
-            <x-ui.form.body>
+            <x-ui.surface.body>
 
                 {{-- Foto --}}
-                <x-ui.form.section title="Foto de perfil">
+                <x-ui.surface.section title="Foto de perfil">
                     <x-ui.image-upload name="foto_perfil" shape="circle" />
-                </x-ui.form.section>
+                </x-ui.surface.section>
 
 
                 {{-- Dados pessoais --}}
-                <x-ui.form.section title="Informações pessoais">
+                <x-ui.surface.section title="Informações pessoais">
 
                     <x-ui.field
                         name="nome"
@@ -97,11 +97,11 @@
                         />
                     </x-ui.field>
 
-                </x-ui.form.section>
+                </x-ui.surface.section>
 
 
                 {{-- Acesso --}}
-                <x-ui.form.section title="Acesso ao sistema">
+                <x-ui.surface.section title="Acesso ao sistema">
 
                     <x-ui.field
                         name="status"
@@ -149,7 +149,7 @@
                         />
                     </x-ui.field>
 
-                </x-ui.form.section>
+                </x-ui.surface.section>
 
 
                 {{-- Ações --}}
@@ -205,7 +205,7 @@
 
                 </div>
 
-            </x-ui.form.body>
+            </x-ui.surface.body>
 
         </x-ui.form>
     </x-ui.section>

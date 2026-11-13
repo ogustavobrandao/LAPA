@@ -4,10 +4,10 @@
 @section('content')
     <x-ui.section>
         <x-ui.form :action="route('auth.atla.salvar')" method="POST" enctype="multipart/form-data">
-            <x-ui.form.header title="Adicionar página do atlas" />
+            <x-ui.surface.header title="Adicionar página do atlas" />
 
-            <x-ui.form.body>
-                <x-ui.form.section>
+            <x-ui.surface.body>
+                <x-ui.surface.section>
                     <div class="">
                         <x-ui.field name="titulo" label="Título da página do atlas" required>
                             <x-ui.input name="titulo" value="{{ old('titulo') }}" placeholder="ex: Atlas olho mamífero" />
@@ -67,14 +67,14 @@
                             <span class="fa fa-plus"></span>
                         </button>
                     </div>
-                </x-ui.form.section>
-                <x-ui.form.actions>
+                </x-ui.surface.section>
+                <x-ui.surface.actions>
                     <div class="d-flex justify-content-center gap-3 mt-4">
                         <input name="rascunho" type="submit" class="btn btn-primary" value="Salvar como rascunho">
                         <input name="publicar" type="submit" class="btn btn-success" value="Publicar agora">
                     </div>
                     </x-ui.actions>
-            </x-ui.form.body>
+            </x-ui.surface.body>
         </x-ui.form>
     </x-ui.section>
 

@@ -6,12 +6,12 @@
         <x-ui.form :action="route('contatos.update')" method="POST" enctype="multipart/form-data">
             @method('PUT')
 
-            <x-ui.form.header title="Editar Informações de Contato do LAPA" description="Edite informações de contato." />
+            <x-ui.surface.header title="Editar Informações de Contato do LAPA" description="Edite informações de contato." />
 
-            <x-ui.form.body>
+            <x-ui.surface.body>
                 @include('contatos._form')
 
-                <x-ui.form.actions>
+                <x-ui.surface.actions>
                     <div class="d-flex justify-content-center gap-3 mt-4">
                         <button type="submit"
                             class=" inline-flex items-center justify-center gap-2 rounded-lg
@@ -22,8 +22,8 @@
                         </button>
 
                     </div>
-                    </x-ui.actions>
-            </x-ui.form.body>
+                    </x-ui.surface.actions>
+            </x-ui.surface.body>
         </x-ui.form>
     </x-ui.section>
 @endsection
