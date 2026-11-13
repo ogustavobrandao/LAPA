@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Animal;
+use App\Models\Area;
 use App\Models\ModeloAnatomico3D;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Storage;
@@ -13,10 +14,10 @@ class Modelo3DSeeder extends Seeder
     public function run(): void
     {
         $animais = [
-            'aves' => 'Ave',
-            'caninos' => 'Canino',
-            'equinos' => 'Equino',
-            'ovinos' => 'Ovino',
+            1 => 'Ave',
+            3 => 'Canino',
+            4 => 'Equino',
+            6 => 'Ovino',
         ];
 
         $disk = Storage::disk('public');
@@ -79,6 +80,8 @@ class Modelo3DSeeder extends Seeder
                         'ativo' => true,
 
                         'animal_id' => $animal->id,
+
+                        'area_id' => Area::where('slug', 'anatomia')->firstOrFail()->id,
                     ]
                 );
 

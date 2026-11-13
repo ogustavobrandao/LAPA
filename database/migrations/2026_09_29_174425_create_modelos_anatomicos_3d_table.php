@@ -23,6 +23,7 @@ return new class extends Migration
             $table->boolean('ativo')->default(true);
 
             $table->foreignId('animal_id')->constrained('animais');
+            $table->foreignId('area_id')->constrained('areas');
             $table->timestamps();
         });
     }

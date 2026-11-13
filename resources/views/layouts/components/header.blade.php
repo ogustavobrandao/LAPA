@@ -8,7 +8,62 @@
     <title>
         @yield('titulo', config('app.name'))
     </title>
+    <style>
+        .sortable-ghost {
+            opacity: 1 !important;
+        }
 
+        .sortable-ghost > td {
+            background-color: #ecfdf5 !important;
+            border-top: 1px solid #a7f3d0;
+            border-bottom: 1px solid #a7f3d0;
+        }
+
+        .sortable-chosen > td {
+            background-color: #f8fafc;
+        }
+
+        .sortable-drag {
+            opacity: 1 !important;
+        }
+
+        .sortable-drag > td {
+            background-color: #fff;
+        }
+
+        .drag-handle {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+
+            width: 28px;
+            height: 36px;
+
+            color: #94a3b8;
+            cursor: grab;
+            touch-action: none;
+
+            border-radius: 6px;
+            transition:
+                color 150ms ease,
+                background-color 150ms ease;
+        }
+
+        .drag-handle:hover {
+            color: #047857;
+            background-color: #ecfdf5;
+        }
+
+        .drag-handle:active {
+            cursor: grabbing;
+            color: #065f46;
+        }
+
+        .sortable-chosen,
+        .sortable-drag {
+            user-select: none;
+        }
+    </style>
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

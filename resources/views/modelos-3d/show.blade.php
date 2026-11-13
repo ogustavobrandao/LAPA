@@ -27,8 +27,7 @@
                     <p class="text-sm text-slate-600">{{ $modelo->descricao }}</p>
                     <ul class="ml-3 space-y-2">
                         <li><strong class="font-semibold text-slate-600 text-md">Espécie:</strong> {{ $modelo->animal->nome }}</li>
-                        <li><strong class="font-semibold text-slate-600 text-md">Área:</strong> sdfasfd</li>
-                        <li><strong class="font-semibold text-slate-600 text-md">Sistema:</strong> sdfsadf</li>
+                        <li><strong class="font-semibold text-slate-600 text-md">Área:</strong> {{ $modelo->area->nome }}</li>
                     </ul>
                 </div>
 

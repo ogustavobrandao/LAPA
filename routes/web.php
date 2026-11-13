@@ -22,6 +22,18 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+
+    Route::group(['prefix' => '/modelos-3d', 'as' => 'modelos-3d.'], function () {
+
+        Route::get('/manage/index', [Modelo3DController::class, 'indexManage'])->name('manage.index');
+        Route::get('/manage/{animal:slug?}/{modelo:slug?}', [Modelo3DController::class, 'manage'])->withoutScopedBindings()->name('manage');
+        Route::patch('/manage/{animal:slug?}', [Modelo3DController::class, 'reorder'])->name('reorder');
+
+        Route::post('/{animal:slug}', [Modelo3DController::class, 'store'])->name('store');
+        Route::put('/{modelo}', [Modelo3DController::class, 'update'])->name('update');
+
+        Route::delete('/{modelo:slug}', [Modelo3DController::class, 'destroy'])->name('destroy');
+    });
 });
 
 

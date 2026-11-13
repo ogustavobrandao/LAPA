@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Area extends Model
 {
@@ -11,4 +12,9 @@ class Area extends Model
         'descricao',
         'slug'
     ];
+
+    public function modelos3d(): HasMany
+    {
+        return $this->hasMany(ModeloAnatomico3D::class);
+    }
 }

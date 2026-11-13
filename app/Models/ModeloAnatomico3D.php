@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Str;
 
 class ModeloAnatomico3D extends Model
 {
@@ -27,9 +28,24 @@ class ModeloAnatomico3D extends Model
         'ordem' => 'integer',
     ];
 
+    protected static function booted()
+    {
+        static::saving(function (ModeloAnatomico3D $modelo) {
+            if($modelo->isDirty('titulo')){
+
+            }
+            $modelo->slug = Str::slug($modelo->titulo);
+        });
+    }
+
     public function animal()
     {
         return $this->belongsTo(Animal::class);
+    }
+
+    public function area()
+    {
+        return $this->belongsTo(Area::class);
     }
 
 }

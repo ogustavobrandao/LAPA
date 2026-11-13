@@ -5,7 +5,7 @@
     'enctype' => null,
     'accent' => true,
     'accentClass' => 'bg-emerald-700',
-    'maxWidth' => "max-w-3xl",
+    'maxWidth' => "max-w-full",
 ])
 
 @php

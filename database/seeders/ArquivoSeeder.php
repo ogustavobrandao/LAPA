@@ -32,17 +32,12 @@ class ArquivoSeeder extends Seeder
 
             $partes = explode('/', $caminho);
 
-            $animal_pasta = $partes[1] ?? null;
+            $animal_id_pasta = $partes[1] ?? null;
+            
             $sistema_pasta = $partes[2] ?? null;
             $estrutura_pasta = $partes[3] ?? null;
+            $animal = Animal::findOrFail($animal_id_pasta);
 
-
-            $animalSlug = $this->normalizarAnimal($animal_pasta);
-            $animal = $animalSlug
-                        ? Animal::query()
-                            ->where('slug', $animalSlug)
-                            ->first()
-                        : null;
             $sistema = Sistema::where('slug', $sistema_pasta)->first();
 
             $nomeArquivo = basename($caminho);
@@ -85,21 +80,5 @@ class ArquivoSeeder extends Seeder
         $this->command?->info(
                 'Seeder finalizado. ' . count($arquivos) . ' arquivos encontrados.'
             );
-    }
-
-    private function normalizarAnimal(string $pasta): string
-    {
-        return match (Str::slug($pasta)) {
-            'bovinos' => 'bovino',
-            'aves' => 'ave',
-            'equinos' => 'equino',
-            'suinos' => 'suino',
-            'ovinos' => 'ovino',
-            'caprinos' => 'caprino',
-            'caninos' => 'canino',
-            'felinos' => 'felino',
-            'bubalinos' => 'bubalino',
-            default => Str::singular(Str::slug($pasta)),
-        };
     }
 }
