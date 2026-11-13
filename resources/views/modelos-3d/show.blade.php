@@ -23,14 +23,52 @@
         <div class="lg:col-span-4">
             <div class="flex flex-col gap-6">
                 <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
-                    <h2 class="mb-5 text-xl font-semibold text-slate-800">Informações do modelo</h2>
-                    <p class="text-sm text-slate-600">{{ $modelo->descricao }}</p>
-                    <ul class="ml-3 space-y-2">
-                        <li><strong class="font-semibold text-slate-600 text-md">Espécie:</strong> {{ $modelo->animal->nome }}</li>
-                        <li><strong class="font-semibold text-slate-600 text-md">Área:</strong> {{ $modelo->area->nome }}</li>
-                    </ul>
-                </div>
+                    <div class="space-y-5">
+                        <h2 class="text-xl font-semibold text-slate-800">
+                            Informações do modelo
+                        </h2>
 
+                        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                            <div class="rounded-xl bg-slate-50 p-4">
+                                <div class="mb-2 flex items-center gap-2 text-slate-500">
+                                    <i class="fa-solid fa-paw text-sm"></i>
+                                    <span class="text-xs font-medium">
+                                        Espécie
+                                    </span>
+                                </div>
+
+                                <p class="font-semibold text-slate-800">
+                                    {{ $modelo->animal->nome }}
+                                </p>
+                            </div>
+
+                            <div class="rounded-xl bg-slate-50 p-4">
+                                <div class="mb-2 flex items-center gap-2 text-slate-500">
+                                    <i class="fa-solid fa-layer-group text-sm"></i>
+                                    <span class="text-xs font-medium">
+                                        Área
+                                    </span>
+                                </div>
+
+                                <p class="font-semibold text-slate-800">
+                                    {{ $modelo->area->nome }}
+                                </p>
+                            </div>
+                        </div>
+
+                        @if ($modelo->descricao)
+                            <div class="border-t border-slate-100 pt-5">
+                                <h3 class="mb-2 text-sm font-semibold text-slate-700">
+                                    Sobre o modelo
+                                </h3>
+
+                                <p class="text-sm leading-relaxed text-slate-600">
+                                    {{ $modelo->descricao }}
+                                </p>
+                            </div>
+                        @endif
+                    </div>
+                </div>
 
                 <div class="rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
                     <h2 class="mb-5 text-xl font-semibold text-slate-800">
