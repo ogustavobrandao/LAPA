@@ -11,7 +11,7 @@
         ? asset('storage/' . $modelo->preview_image_path)
         : 'https://placehold.co/800x500/F3F4F6/94A3B8?text=Sem+preview';
 
-    $url = route('modelos-3d.show', $modelo);
+    $url = route('modelos-3d.show', $modelo->slug);
 @endphp
 
 <article

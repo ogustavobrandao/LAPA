@@ -53,7 +53,7 @@
                 @endphp
 
                 <a
-                    href="{{ route('modelos-3d.show', $modelo) }}"
+                    href="{{ route('modelos-3d.show', $modelo->slug) }}"
                     @if ($ativo) data-active aria-current="page" @endif
                     @class([
                         'group flex w-32 shrink-0 flex-col overflow-hidden rounded-xl border-2 transition-all duration-200',

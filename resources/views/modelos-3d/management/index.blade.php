@@ -151,7 +151,7 @@
                             <div class="flex items-center justify-center gap-2">
 
                                 {{-- Visualizar --}}
-                                <a href="{{ route('modelos-3d.show', $modelo) }}" rel="noopener noreferrer"
+                                <a href="{{ route('modelos-3d.show', $modelo->slug) }}" rel="noopener noreferrer"
                                     title="Visualizar modelo" aria-label="Visualizar {{ $modelo->titulo }}"
                                     class="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-emerald-50 hover:text-emerald-700">
                                     <i class="fa-regular fa-eye"></i>
