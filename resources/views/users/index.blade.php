@@ -59,12 +59,12 @@
                             <span
                                 class="
                                     inline-flex rounded-full
-                                    bg-green-50 px-2.5 py-1
+                                    px-2.5 py-1
                                     text-xs font-medium
-                                    text-green-700
+                                    {{ $usuario->status->classes() }}
                                 "
                             >
-                                {{ $usuario->status }}
+                                {{ $usuario->status->label() }}
                             </span>
                         </x-ui.table.td>
 
