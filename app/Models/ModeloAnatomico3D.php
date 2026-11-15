@@ -34,7 +34,7 @@ class ModeloAnatomico3D extends Model
             if($modelo->isDirty('titulo')){
 
             }
-            $modelo->slug = Str::slug($modelo->titulo);
+            $modelo->slug = Str::slug($modelo->animal->slug . '-'. $modelo->titulo);
         });
     }
 
