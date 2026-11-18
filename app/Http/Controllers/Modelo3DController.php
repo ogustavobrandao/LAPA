@@ -67,7 +67,12 @@ class Modelo3DController extends Controller
         $modelos = $animal ? $animal->modelos3D()->orderBy('ordem')->get() : collect();
         $modelo = $modelo ? $modelo->load('animal') : null;
 
-        return view('modelos-3d.management.manage', compact('animais', 'animal', 'modelos', 'modelo'));
+        return view('modelos-3d.management.manage', [
+            'animais' => $animais,
+            'animal_escolhido' => $animal,
+            'modelos' => $modelos,
+            'modelo' => $modelo,
+        ]);
     }
 
     public function reorder(ReorderModelos3DRequest $request)
@@ -190,7 +195,12 @@ class Modelo3DController extends Controller
                 array_filter($arquivos_antigos)
             );
 
-            return redirect()->back()->with('success', 'Modelo anatômico atualizado com sucesso.');
+            return redirect()
+                ->route('modelos-3d.manage', [
+                    'animal' => $modelo->animal->slug,
+                    'modelo' => $modelo->slug,
+                ])
+                ->with('success', 'Modelo anatômico atualizado com sucesso.');
 
         } catch (\Throwable $e) {
             Storage::disk('public')->delete($arquivos_novos);

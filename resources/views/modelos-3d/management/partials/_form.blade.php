@@ -3,16 +3,14 @@
 @endphp
 
 <x-ui.form
+    id="form-modelo-3d"
     :action="$editando
         ? route('modelos-3d.update', $modelo)
-        : route('modelos-3d.store', $animal->slug)"
+        : ( isset($animal_escolhido) ? route('modelos-3d.store', $animal_escolhido->slug) : '#')"
     :method="$editando ? 'PUT' : 'POST'"
     enctype="multipart/form-data"
     class="mt-6"
 >
-    <input type="hidden" name="animal_id" value="{{ $animal->id ?? $modelo->animal->id }}">
-
-
     <x-ui.surface.header
         :title="$editando ? 'Editar modelo 3D' : 'Adicionar novo modelo'"
         :description="$editando
@@ -108,17 +106,23 @@
     </x-ui.surface.body>
 
     {{-- Rodapé --}}
-    <div
-        class="flex flex-wrap items-center justify-end gap-3
-               border-t border-slate-100 bg-slate-50/50 px-6 py-4"
-    >
+    <div class="flex flex-wrap items-center justify-end gap-3
+                border-t border-slate-100 bg-slate-50/50 px-6 py-4">
+
+        @if (!$editando && !$animal_escolhido)
+            <p class="mr-auto flex items-center gap-2 text-sm text-slate-500">
+                <i class="fa-solid fa-circle-info"></i>
+                Selecione um animal para continuar.
+            </p>
+        @endif
+
         @if ($editando)
             <a
                 href="{{ route('modelos-3d.manage', ['animal' => $modelo->animal->slug]) }}"
                 class="inline-flex items-center justify-center gap-2
-                       rounded-lg border border-slate-300 bg-white
-                       px-4 py-2.5 text-sm font-semibold text-slate-700
-                       transition hover:bg-slate-100"
+                    rounded-lg border border-slate-300 bg-white
+                    px-4 py-2.5 text-sm font-semibold text-slate-700
+                    transition hover:bg-slate-100"
             >
                 <i class="fa-solid fa-xmark"></i>
                 Cancelar edição
@@ -127,9 +131,9 @@
             <button
                 type="reset"
                 class="inline-flex items-center justify-center gap-2
-                       rounded-lg border border-emerald-200 bg-white
-                       px-4 py-2.5 text-sm font-semibold text-emerald-800
-                       cursor-pointer transition hover:bg-emerald-50"
+                    rounded-lg border border-emerald-200 bg-white
+                    px-4 py-2.5 text-sm font-semibold text-emerald-800
+                    cursor-pointer transition hover:bg-emerald-50"
             >
                 <i class="fa-solid fa-rotate-right"></i>
                 Limpar
@@ -138,10 +142,12 @@
 
         <button
             type="submit"
+            @disabled(!$editando && !$animal_escolhido)
             class="inline-flex items-center justify-center gap-2
-                   rounded-lg bg-emerald-800 px-5 py-2.5
-                   text-sm font-semibold text-white cursor-pointer
-                   transition hover:bg-emerald-900"
+                rounded-lg bg-emerald-800 px-5 py-2.5
+                text-sm font-semibold text-white cursor-pointer
+                transition enabled:hover:bg-emerald-900
+                disabled:cursor-not-allowed disabled:opacity-50"
         >
             <i class="fa-solid {{ $editando ? 'fa-floppy-disk' : 'fa-plus' }}"></i>
 

@@ -47,7 +47,6 @@ class UpdateModelos3DRequest extends FormRequest
             ],
 
             'ativo' => ['required', 'boolean'],
-            'animal_id' => ['required', 'integer', 'exists:animais,id'],
         ];
     }
 

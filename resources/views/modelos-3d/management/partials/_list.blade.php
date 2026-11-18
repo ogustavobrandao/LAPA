@@ -12,7 +12,7 @@
     </x-ui-surface.header>
     <x-ui.surface.body>
 
-        <form id="form-ordenacao" action="{{ route('modelos-3d.reorder', $animal) }}" method="POST">
+        <form id="form-ordenacao" action="{{ route('modelos-3d.reorder', $animal_escolhido) }}" method="POST">
             @csrf
             @method('PATCH')
         </form>

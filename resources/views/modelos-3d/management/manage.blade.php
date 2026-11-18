@@ -17,8 +17,8 @@
 
                 <x-ui.surface.body>
                     <x-ui.field name="animal" label="Animais" required>
-                        <x-ui.select name="animal" required placeholder="Selecione um animal" :disabled="(bool) $modelo"
-                                        :selected="$animal ? route('modelos-3d.manage', ['animal' => $animal->slug]) : null" onchange="if (this.value) window.location.href = this.value">
+                        <x-ui.select name="animal" required placeholder="Selecione um animal" :disabled="(bool) $modelo" form="form-modelo-3d"
+                                        :selected="$animal_escolhido ? route('modelos-3d.manage', ['animal' => $animal_escolhido->slug]) : null" onchange="if (this.value) window.location.href = this.value">
                             @foreach ($animais as $animal)
                                 <x-ui.option :value="route('modelos-3d.manage', ['animal' => $animal->slug])">
                                     {{ $animal->nome }}
