@@ -21,6 +21,7 @@ class ModeloAnatomico3D extends Model
         'ordem',
         'ativo',
         'animal_id',
+        'area_id'
     ];
 
     protected $casts = [
