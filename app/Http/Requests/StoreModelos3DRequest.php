@@ -31,7 +31,7 @@ class StoreModelos3DRequest extends FormRequest
         return [
             'titulo' => ['required', 'string', 'min:5', 'max:255'],
             'descricao' => ['nullable', 'string', 'min:10', 'max:512'],
-            'arquivo' => ['required', 'file', 'extentions:glb', 'max:102400'],
+            'arquivo' => ['required', 'file', 'extensions:glb', 'max:102400'],
             'preview_image' => ['required', 'image', 'mimes:jpg,png', 'max:5120'],
             'ativo' => ['required', 'boolean'],
         ];
