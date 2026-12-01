@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
 
 class Animal extends Model
 {
@@ -20,6 +21,15 @@ class Animal extends Model
         'descricao',
         'imagem_path'
     ];
+
+    protected static function booted()
+    {
+        static::saving(function (Animal $animal) {
+            if($animal->isDirty('nome')){
+                $animal->slug = Str::slug($animal->nome);
+            }
+        });
+    }
 
     public function conteudos()
     {

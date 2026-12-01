@@ -39,6 +39,16 @@ Route::middleware(['auth', 'acesso.aprovado'])->group(function () {
 
         Route::delete('/{modelo:slug}', [Modelo3DController::class, 'destroy'])->name('destroy');
     });
+
+    Route::prefix('animais')->name('animais.')->group(function() {
+        Route::get('/', [AnimalController::class, 'index'])->name('index');
+        Route::get('/create', [AnimalController::class, 'create'])->name('create');
+        Route::post('/', [AnimalController::class, 'store'])->name('store');
+        Route::get('/edit/{animal:slug}', [AnimalController::class, 'edit'])->name('edit');
+        Route::put('/{animal:slug}', [AnimalController::class, 'update'])->name('update');
+        Route::delete('/{animal:slug}', [AnimalController::class, 'destroy'])->name('destroy');
+
+    });
 });
 
 
