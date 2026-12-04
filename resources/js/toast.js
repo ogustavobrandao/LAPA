@@ -15,7 +15,7 @@ const variants = {
         icon: 'fa-circle-xmark',
         iconClass: 'bg-red-50 text-red-600',
         progressClass: 'bg-red-500',
-        duration: 6000``,
+        duration: 6000,
     },
     warning: {
         title: 'Atenção',
