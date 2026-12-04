@@ -108,9 +108,7 @@ class AnimalController extends Controller
 
 
             return redirect()
-                ->route('animais.edit', [
-                    'animal' => $animal->slug,
-                ])
+                ->route('animais.index')
                 ->with('success', 'Animal atualizado com sucesso.');
 
         } catch (\Throwable $e) {
@@ -133,7 +131,7 @@ class AnimalController extends Controller
         }
 
         $animal->delete();
-        
+
         try {
             Storage::disk('public')->delete($arquivo);
         } catch (\Throwable $e) {

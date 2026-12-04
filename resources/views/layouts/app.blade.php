@@ -6,7 +6,8 @@
         <div class="hidden lg:block">
             @include('layouts.components.nav')
         </div>
-        @include('layouts.components.messages')
+
+        <x-layouts.toast />
 
         <main class="flex-1">
             @yield('content')
